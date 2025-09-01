@@ -1,0 +1,53 @@
+# Insulin Calculator Configuration
+
+# Data paths
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  interim_path: "data/interim"
+  external_path: "data/external"
+
+# Model configuration
+model:
+  save_path: "results/models"
+  version: "1.0.0"
+  random_state: 42
+  test_size: 0.2
+  validation_size: 0.1
+
+# Feature engineering
+features:
+  target_column: "insulin_dose"
+  categorical_columns: []
+  numerical_columns: []
+  date_columns: ["timestamp"]
+  drop_columns: []
+
+# Processing settings
+processing:
+  batch_size: 1000
+  max_workers: 4
+  chunk_size: 10000
+
+# Visualization settings
+visualization:
+  style: "seaborn-v0_8"
+  figsize: [12, 8]
+  dpi: 300
+  save_format: "png"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/insulin_calculator.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# CSV processing settings
+csv:
+  encoding: "utf-8"
+  delimiter: ","
+  na_values: ["", "nan", "NULL", "None"]
+  date_parser: "%Y/%m/%d %H:%M:%S"
+
